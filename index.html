@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NUVYLUX — The New Light of Luxury</title>
+  <link rel="icon" type="image/webp" href="assets/real/nuvylux-mark.webp" />
   <link rel="preload" as="image" href="assets/hero/backdrop.webp?v=3" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/hero/focal-blur.webp?v=5" />
   <link rel="preload" as="image" href="assets/hero/base-left.webp?v=2" />
@@ -124,6 +125,7 @@
       position: absolute; inset: 0; pointer-events: none;
       will-change: transform, opacity;
     }
+    .plane picture { display: block; width: 100%; height: 100%; }
     .plane img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Plane 0: Crisp White Painterly Backdrop */
@@ -164,15 +166,15 @@
 
     /* Plane 6A: Distant Organic Back Wave Swell BEHIND both side pillars & center fluted column */
     .plane-base-back {
-      z-index: 6; top: auto; bottom: 26px;
-      height: clamp(120px, 17.5vh, 168px);
+      z-index: 6; top: auto; bottom: 22px;
+      height: clamp(124px, 18vh, 174px);
     }
     .plane-base-back img { object-fit: cover; object-position: center top; }
 
-    /* Plane 5: Elevated Fluted Travertine Pedestal & Bottle visibly rising OUT of the water between back (z:6) & front waves (z:12-13) */
+    /* Plane 5: Elevated Fluted Travertine Pedestal & Bottle rising OUT of the water — strictly bottom edge tucked inside front wave crest */
     .plane-focal {
-      z-index: 9; top: auto; bottom: 88px;
-      height: clamp(330px, 63dvh, 585px);
+      z-index: 9; top: auto; bottom: clamp(64px, 9.4vh, 86px);
+      height: clamp(335px, 62dvh, 585px);
       display: flex; align-items: flex-end; justify-content: center;
     }
     .focal-wrap {
@@ -186,19 +188,19 @@
     .focal-sharp { opacity: 0; }
     .focal-blur { opacity: 0.82; }
 
-    /* Plane 6B: Soft Warm Opening Mist + Sleek Front Merging Waves splashing across the lower fluted column */
+    /* Plane 6B: Soft Warm Opening Mist + Front Merging Waves cleanly covering bottom edge of fluted column */
     .plane-opening-mist {
       z-index: 11; top: auto; bottom: 0; height: 28dvh;
       background: linear-gradient(to top, rgba(246, 239, 226, 0.90) 0%, rgba(246, 239, 226, 0.34) 48%, transparent 100%);
     }
     .plane-base-left, .plane-base-right {
       z-index: 12; top: auto; bottom: -12px;
-      height: clamp(114px, 16.5vh, 158px);
+      height: clamp(128px, 18.2vh, 172px);
     }
     .plane-base-right { z-index: 13; }
     .plane-base-left img, .plane-base-right img { object-fit: cover; object-position: center top; }
     .plane-floor-anchor {
-      z-index: 14; top: auto; bottom: 0; height: 34px;
+      z-index: 14; top: auto; bottom: 0; height: 34px; opacity: 0;
       background: linear-gradient(to top, var(--dark) 30%, transparent 100%);
     }
 
@@ -227,8 +229,9 @@
       background: rgba(9, 9, 11, 0.88);
       border: 1px solid rgba(80, 190, 191, 0.42);
       color: #FFFFFF; font-size: 11px; font-weight: 500;
-      transition: background 0.2s;
+      transition: background 0.2s, opacity 0.2s;
     }
+    .orbit-price-pill .pill-short { display: none; }
     .orbit-item:hover .orbit-price-pill { background: var(--primary); }
 
     /* Clean Top-Left Corner Opening Title — Zero clash with spinning products! */
@@ -247,7 +250,7 @@
     /* ============================================================
        BELOW-THE-FOLD: Strictly Real Nuvylux Sections & Exact Palette
        ============================================================ */
-    .section { padding: clamp(64px, 7vw, 104px) 0; background: var(--bg); border-bottom: 1px solid var(--hairline); }
+    .section { padding: clamp(64px, 7vw, 104px) 0; background: var(--bg); border-bottom: 1px solid var(--hairline); scroll-margin-top: 72px; }
     .section--surface { background: var(--surface); }
     .section--dark { background: var(--dark); color: #FFFFFF; border-bottom-color: var(--hairline-dark); }
 
@@ -481,16 +484,26 @@
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
       .hero-scroll-track { height: 225dvh; }
       .brand-name { font-size: 18px; letter-spacing: 0.12em; }
-      .hdr-actions .btn-primary { display: none; }
-      .plane-hero-top { top: 82px; left: 18px; right: 18px; max-width: none; }
-      .hero-h1 { font-size: 2.2rem; }
-      .plane-orbit-stage { padding-top: 15vh; }
-      .plane-focal { height: clamp(285px, 53dvh, 415px); bottom: 64px; }
-      .plane-base-back { height: clamp(106px, 15.5dvh, 146px); bottom: 18px; }
-      .plane-base-left, .plane-base-right { height: clamp(102px, 14.5dvh, 138px); }
+      .hdr-actions .btn-primary { padding: 8px 14px; font-size: 12px; }
+      .plane-hero-top { top: 84px; left: 18px; right: 18px; max-width: none; }
+      .hero-h1 { font-size: clamp(2.15rem, 8.6vw, 2.75rem); }
+      .hero-corner-cta { margin-top: 12px; }
+      .plane-wordmark { padding-bottom: 27dvh; }
+      .wordmark-text { font-size: clamp(2.45rem, 11.4vw, 3.6rem); letter-spacing: 0.11em; padding-left: 0.11em; }
+      .plane-orbit-stage { padding-top: 6dvh; }
+      .orbit-scene { width: 96vw; height: clamp(240px, 38dvh, 320px); }
+      .orbit-item { width: 112px; height: 128px; }
+      .orbit-price-pill { font-size: 10px; padding: 4px 9px; bottom: -12px; }
+      .orbit-price-pill .pill-long { display: none; }
+      .orbit-price-pill .pill-short { display: inline; }
+      .plane-focal { height: clamp(315px, 52dvh, 440px); bottom: clamp(44px, 5.6dvh, 52px); }
+      .focal-wrap { width: 88vw; }
+      .plane-base-back { height: clamp(114px, 16.2dvh, 150px); bottom: 16px; }
+      .plane-base-left, .plane-base-right { height: clamp(116px, 16.4dvh, 152px); bottom: -10px; }
+      .services-photo { min-height: 280px; aspect-ratio: 4 / 3; }
       .service-cards-grid, .slot-days, .slot-times { grid-template-columns: repeat(2, 1fr); }
       .prod-grid, .paths-grid, .footer-grid { grid-template-columns: 1fr; }
     }
@@ -535,10 +548,30 @@
       <div class="hero" id="heroStage">
         <div class="plane plane-backdrop"><img src="assets/hero/backdrop.webp?v=3" alt="" fetchpriority="high" decoding="async" /></div>
         <div class="plane plane-ambient" id="planeAmbient"></div>
-        <div class="plane plane-silk plane-silk-left" id="planeSilkL"><img src="assets/hero/atmo-silk-left.webp?v=2" alt="" decoding="async" /></div>
-        <div class="plane plane-silk plane-silk-right" id="planeSilkR"><img src="assets/hero/atmo-silk-right.webp?v=2" alt="" decoding="async" /></div>
-        <div class="plane plane-flank-left" id="planeFlankL"><img src="assets/hero/flank-left.webp?v=4" alt="" decoding="async" /></div>
-        <div class="plane plane-flank-right" id="planeFlankR"><img src="assets/hero/flank-right.webp?v=4" alt="" decoding="async" /></div>
+        <div class="plane plane-silk plane-silk-left" id="planeSilkL">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/hero/atmo-silk-left-mobile.webp?v=3" />
+            <img src="assets/hero/atmo-silk-left.webp?v=2" alt="" decoding="async" />
+          </picture>
+        </div>
+        <div class="plane plane-silk plane-silk-right" id="planeSilkR">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/hero/atmo-silk-right-mobile.webp?v=3" />
+            <img src="assets/hero/atmo-silk-right.webp?v=2" alt="" decoding="async" />
+          </picture>
+        </div>
+        <div class="plane plane-flank-left" id="planeFlankL">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/hero/flank-left-mobile.webp?v=2" />
+            <img src="assets/hero/flank-left.webp?v=4" alt="" decoding="async" />
+          </picture>
+        </div>
+        <div class="plane plane-flank-right" id="planeFlankR">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/hero/flank-right-mobile.webp?v=2" />
+            <img src="assets/hero/flank-right.webp?v=4" alt="" decoding="async" />
+          </picture>
+        </div>
         <div class="plane plane-wordmark" id="planeWordmark"><div class="wordmark-text">NUVYLUX</div></div>
         <div class="plane plane-base-back" id="planeBaseBack"><img src="assets/hero/base-back.webp?v=2" alt="" decoding="async" /></div>
 
@@ -553,7 +586,7 @@
         <div class="plane plane-opening-mist" id="planeMist"></div>
         <div class="plane plane-base-left" id="planeBaseL"><img src="assets/hero/base-left.webp?v=2" alt="" decoding="async" /></div>
         <div class="plane plane-base-right" id="planeBaseR"><img src="assets/hero/base-right.webp?v=2" alt="" decoding="async" /></div>
-        <div class="plane plane-floor-anchor"></div>
+        <div class="plane plane-floor-anchor" id="planeFloorAnchor"></div>
 
         <!-- Calm Spinning 3D Product Showcase with Live Prices (Zero dancing/bobbing) -->
         <div class="plane plane-orbit-stage" id="orbitStage" aria-label="Drag to rotate curated products">
@@ -848,10 +881,10 @@
 
   <script>
     const products = [
-      { id: 'p1', img: 'assets/products/prod-1.webp?v=4', name: 'Fluted Teal Niacinamide Serum', cat: 'Skincare', price: 34500 },
-      { id: 'p2', img: 'assets/products/prod-2.webp?v=4', name: 'Aurelia Faceted Extrait Parfum', cat: 'Fragrance', price: 95000 },
-      { id: 'p3', img: 'assets/products/prod-3.webp?v=4', name: 'Nuvylux Microcurrent Light Wand', cat: 'BeautyTech', price: 68000 },
-      { id: 'p4', img: 'assets/products/prod-4.webp?v=4', name: 'Emerald Calfskin Mini Bag', cat: 'Fashion', price: 145000 }
+      { id: 'p1', img: 'assets/products/prod-1.webp?v=4', name: 'Fluted Teal Niacinamide Serum', short: 'Niacinamide Serum', cat: 'Skincare', price: 34500 },
+      { id: 'p2', img: 'assets/products/prod-2.webp?v=4', name: 'Aurelia Faceted Extrait Parfum', short: 'Aurelia Parfum', cat: 'Fragrance', price: 95000 },
+      { id: 'p3', img: 'assets/products/prod-3.webp?v=4', name: 'Nuvylux Microcurrent Light Wand', short: 'Light Wand', cat: 'BeautyTech', price: 68000 },
+      { id: 'p4', img: 'assets/products/prod-4.webp?v=4', name: 'Emerald Calfskin Mini Bag', short: 'Emerald Mini Bag', cat: 'Fashion', price: 145000 }
     ];
 
     const services = [
@@ -1027,13 +1060,13 @@
     const orbitNodes = products.map(p => {
       const el = document.createElement('div');
       el.className = 'orbit-item';
-      el.innerHTML = `<img src="${p.img}" alt="${p.name}" decoding="async" /><span class="orbit-price-pill">${p.name} · ${fmt(p.price)}</span>`;
+      el.innerHTML = `<img src="${p.img}" alt="${p.name}" decoding="async" /><span class="orbit-price-pill"><span class="pill-long">${p.name} · ${fmt(p.price)}</span><span class="pill-short">${p.short} · ${fmt(p.price)}</span></span>`;
       el.addEventListener('click', () => { if (dragDist < 8) addBag(p.id); });
       orbitScene.appendChild(el);
       return el;
     });
 
-    let orbitAngle = 0.44, targetOrbit = 0.44;
+    let orbitAngle = 0.56, targetOrbit = 0.56;
     let isDragging = false, isHovered = false, dragStartX = 0, dragStartY = 0, dragLastX = 0, dragDist = 0;
     let smoothP = 0, lastScrollY = window.scrollY;
     const pointer = { tx: 0, ty: 0, x: 0, y: 0 };
@@ -1109,6 +1142,7 @@
       baseL: document.getElementById('planeBaseL'),
       baseR: document.getElementById('planeBaseR'),
       baseBack: document.getElementById('planeBaseBack'),
+      floorAnchor: document.getElementById('planeFloorAnchor'),
       orbitStage: document.getElementById('orbitStage'),
       heroTop: document.getElementById('planeHeroTop')
     };
@@ -1246,9 +1280,10 @@
       els.baseR.style.transform = `translate3d(calc(${xVwR.toFixed(2)}vw + ${pxR.toFixed(1)}px), ${yPxR.toFixed(1)}px, 0) rotate(${rotR.toFixed(2)}deg) scale(${scXR.toFixed(3)}, ${scYR.toFixed(3)})`;
       els.baseR.style.opacity = clamp01(oceanMerge * 1.85).toFixed(3);
 
-      // Soft opening mist yields cleanly to the incoming waves
+      // Soft opening mist yields cleanly to the incoming waves; dark floor anchor enters smoothly with waves
       const mistYield = easeOutCubic(mapR(p, 0.14, 0.54));
       els.mist.style.opacity = ((isMob ? 0.50 : 0.62) * (1 - mistYield * 0.88)).toFixed(3);
+      els.floorAnchor.style.opacity = clamp01(oceanMerge * 1.45).toFixed(3);
 
       // 7. Calm, Steady 3D Spinning Products (ZERO vertical bobbing/dancing!)
       const prodFade = 1 - easeOutCubic(mapR(p, 0.36, 0.64));
@@ -1259,8 +1294,8 @@
       if (prodFade > 0.005) {
         if (!isDragging && !isHovered) targetOrbit += dt * 0.22;
         orbitAngle += (targetOrbit - orbitAngle) * Math.min(1, dt * 8.5);
-        const rx = isMob ? Math.min(window.innerWidth * 0.38, 155) : Math.min(window.innerWidth * 0.38, 500);
-        const ry = isMob ? 18 : 26;
+        const rx = isMob ? Math.min(window.innerWidth * 0.31, 118) : Math.min(window.innerWidth * 0.38, 500);
+        const ry = isMob ? 54 : 26;
         const liftY = -(1 - prodFade) * 80;
         const n = orbitNodes.length;
         for (let i = 0; i < n; i++) {
@@ -1268,12 +1303,14 @@
           const x = Math.sin(th) * rx;
           const z = Math.cos(th);
           const y = Math.cos(th) * ry + liftY; // Rock-steady horizontal 3D glide — zero bouncing!
-          const sc = 0.70 + (z + 1) * 0.22;
+          const sc = isMob ? (0.64 + (z + 1) * 0.22) : (0.70 + (z + 1) * 0.22);
           const op = 0.52 + (z + 1) * 0.24;
           const node = orbitNodes[i];
           node.style.zIndex = String(Math.round((z + 1) * 20));
           node.style.opacity = op.toFixed(3);
           node.style.transform = `translate3d(${(x - node.offsetWidth / 2).toFixed(1)}px, ${(y - node.offsetHeight / 2).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+          const pill = node.querySelector('.orbit-price-pill');
+          if (pill) pill.style.opacity = clamp01((z + 0.05) / 0.55).toFixed(2);
         }
       }
     }
