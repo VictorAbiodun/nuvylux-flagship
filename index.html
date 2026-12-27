@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUVYLUX — The New Light of Luxury</title>
+  <link rel="preload" as="image" href="assets/hero/backdrop.webp?v=3" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero/focal-blur.webp?v=5" />
+  <link rel="preload" as="image" href="assets/hero/base-left.webp?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Exact Nuvylux live color scheme (#FFFFFF, #F4F4F5, #006B68, #50BEBF, #09090B) & exact fonts (Fraunces + Outfit) */
+    :root {
+      --serif: 'Fraunces', Georgia, serif;
+      --sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg: #FFFFFF;
+      --surface: #F4F4F5;
+      --ink: #09090B;
+      --muted: #525252;
+      --muted-soft: #737373;
+      --primary: #006B68;
+      --primary-hover: #005451;
+      --primary-bright: #50BEBF;
+      --dark: #09090B;
+      --dark-card: #121215;
+      --hairline: rgba(9, 9, 11, 0.10);
+      --hairline-dark: rgba(255, 255, 255, 0.12);
+      --max-w: 1280px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--dark); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    body { background: var(--bg); overflow-x: clip; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(18px, 4vw, 56px); }
+
+    /* Fixed Opaque Crisp White Header */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      height: 68px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+    .header-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px);
+      height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-logo-badge {
+      width: 34px; height: 34px; overflow: hidden; flex-shrink: 0;
+      border-radius: 6px; border: 1px solid rgba(9, 9, 11, 0.14);
+      background: #141A1A; box-shadow: 0 2px 8px rgba(9, 9, 11, 0.14);
+    }
+    .brand-logo-badge img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-name { font-family: var(--serif); font-size: 22px; letter-spacing: 0.16em; font-weight: 600; line-height: 1; }
+    .footer-logo-img {
+      width: 112px; height: 112px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      object-fit: cover; margin-bottom: 14px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; color: var(--muted); }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -2px; width: 0; height: 1px;
+      background: var(--primary); transition: width 0.25s var(--ease);
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .hdr-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--hairline); color: var(--ink); position: relative;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--ink); background: var(--surface); }
+    .bag-badge {
+      position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px;
+      background: var(--primary); color: #FFFFFF;
+      font-size: 10px; font-weight: 600; display: grid; place-items: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; font-size: 13.5px; font-weight: 500;
+      transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.15s var(--ease);
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-dark { background: var(--ink); color: #FFFFFF; }
+    .btn-dark:hover { background: var(--primary); }
+    .btn-outline { border: 1px solid var(--ink); color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: #FFFFFF; }
+    .btn-light { background: #FFFFFF; color: var(--ink); }
+    .btn-light:hover { background: var(--surface); }
+    .btn-outline-light { border: 1px solid rgba(255, 255, 255, 0.45); color: #FFFFFF; }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.12); }
+
+    /* ============================================================
+       7-PLANE LAYERED HERO (Exact Nuvylux Colors + Underated Waves)
+       ============================================================ */
+    .hero-scroll-track {
+      position: relative;
+      height: 240vh;
+      background-color: var(--dark);
+    }
+    .hero {
+      position: sticky; top: 0;
+      height: 100vh; height: 100dvh;
+      width: 100%; overflow: hidden;
+      background-color: var(--dark);
+    }
+    .plane {
+      position: absolute; inset: 0; pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .plane img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Plane 0: Crisp White Painterly Backdrop */
+    .plane-backdrop { z-index: 0; }
+    .plane-backdrop img { transform: scale(1.04); }
+
+    /* Plane 1: Subtle Opening Light Veil */
+    .plane-ambient {
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 46% 36% at 16% 24%, rgba(255, 255, 255, 0.78), transparent 70%),
+        radial-gradient(ellipse 46% 36% at 84% 28%, rgba(80, 190, 191, 0.12), transparent 70%);
+    }
+
+    /* Plane 1B: Living Wavy Draped Silk & Gold Canopy (Two S-curve halves billowing out-of-phase at 60fps) */
+    .plane-silk { z-index: 3; opacity: 0; }
+    .plane-silk img { width: 100%; height: 100%; object-fit: cover; }
+    .plane-silk-left { transform-origin: 18% 0%; }
+    .plane-silk-right { transform-origin: 82% 0%; }
+
+    /* Plane 2 & 3: Carved Ivory Pillars sandwiched BETWEEN back wave (z:6) & front waves (z:12-13) */
+    .plane-flank-left { z-index: 8; }
+    .plane-flank-right { z-index: 8; }
+
+    /* Plane 4: Giant NUVYLUX Wordmark behind Focal Centerpiece & back waves */
+    .plane-wordmark {
+      z-index: 5;
+      display: flex; align-items: center; justify-content: center;
+      padding-bottom: 18vh;
+    }
+    .wordmark-text {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 11.8vw, 11.2rem);
+      font-weight: 400; letter-spacing: 0.14em; line-height: 1;
+      color: var(--primary);
+      padding-left: 0.14em; user-select: none;
+    }
+
+    /* Plane 6A: Distant Organic Back Wave Swell BEHIND both side pillars & center fluted column */
+    .plane-base-back {
+      z-index: 6; top: auto; bottom: 26px;
+      height: clamp(120px, 17.5vh, 168px);
+    }
+    .plane-base-back img { object-fit: cover; object-position: center top; }
+
+    /* Plane 5: Elevated Fluted Travertine Pedestal & Bottle visibly rising OUT of the water between back (z:6) & front waves (z:12-13) */
+    .plane-focal {
+      z-index: 9; top: auto; bottom: 88px;
+      height: clamp(330px, 63dvh, 585px);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .focal-wrap {
+      position: relative; height: 100%; width: min(82vw, 620px);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .plane .focal-img {
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      height: 100%; width: auto; max-width: 100%; object-fit: contain;
+    }
+    .focal-sharp { opacity: 0; }
+    .focal-blur { opacity: 0.82; }
+
+    /* Plane 6B: Soft Warm Opening Mist + Sleek Front Merging Waves splashing across the lower fluted column */
+    .plane-opening-mist {
+      z-index: 11; top: auto; bottom: 0; height: 28dvh;
+      background: linear-gradient(to top, rgba(246, 239, 226, 0.90) 0%, rgba(246, 239, 226, 0.34) 48%, transparent 100%);
+    }
+    .plane-base-left, .plane-base-right {
+      z-index: 12; top: auto; bottom: -12px;
+      height: clamp(114px, 16.5vh, 158px);
+    }
+    .plane-base-right { z-index: 13; }
+    .plane-base-left img, .plane-base-right img { object-fit: cover; object-position: center top; }
+    .plane-floor-anchor {
+      z-index: 14; top: auto; bottom: 0; height: 34px;
+      background: linear-gradient(to top, var(--dark) 30%, transparent 100%);
+    }
+
+    /* Plane 7: Calm, Steady 3D Spinning Product Showcase (NO vertical bobbing/dancing!) */
+    .plane-orbit-stage {
+      z-index: 15; pointer-events: auto;
+      display: flex; align-items: center; justify-content: center;
+      padding-top: 10vh;
+      touch-action: pan-y; cursor: grab;
+    }
+    .plane-orbit-stage:active { cursor: grabbing; }
+    .orbit-scene {
+      position: relative; width: min(94vw, 1180px); height: clamp(230px, 38dvh, 360px);
+    }
+    .orbit-item {
+      position: absolute; left: 50%; top: 50%;
+      width: clamp(132px, 16.5vw, 208px); height: clamp(148px, 19vw, 232px);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      user-select: none; -webkit-user-drag: none;
+    }
+    .orbit-item img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; transform: scale(1.06); }
+    .orbit-price-pill {
+      position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%);
+      padding: 5px 11px; white-space: nowrap;
+      background: rgba(9, 9, 11, 0.88);
+      border: 1px solid rgba(80, 190, 191, 0.42);
+      color: #FFFFFF; font-size: 11px; font-weight: 500;
+      transition: background 0.2s;
+    }
+    .orbit-item:hover .orbit-price-pill { background: var(--primary); }
+
+    /* Clean Top-Left Corner Opening Title — Zero clash with spinning products! */
+    .plane-hero-top {
+      z-index: 16; pointer-events: none;
+      inset: auto; top: clamp(92px, 12dvh, 118px); left: clamp(20px, 4.5vw, 64px);
+      max-width: 440px; text-align: left; color: var(--ink);
+    }
+    .hero-h1 {
+      font-family: var(--serif); font-size: clamp(2.4rem, 4.3vw, 3.85rem);
+      font-weight: 400; line-height: 1.02; letter-spacing: -0.02em;
+    }
+    .hero-h1 em { font-style: italic; color: var(--primary); }
+    .hero-corner-cta { margin-top: 16px; pointer-events: auto; }
+
+    /* ============================================================
+       BELOW-THE-FOLD: Strictly Real Nuvylux Sections & Exact Palette
+       ============================================================ */
+    .section { padding: clamp(64px, 7vw, 104px) 0; background: var(--bg); border-bottom: 1px solid var(--hairline); }
+    .section--surface { background: var(--surface); }
+    .section--dark { background: var(--dark); color: #FFFFFF; border-bottom-color: var(--hairline-dark); }
+
+    .sec-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap; margin-bottom: 36px;
+    }
+    .sec-kicker { font-size: 13px; color: var(--primary); font-weight: 500; margin-bottom: 6px; }
+    .section--dark .sec-kicker { color: var(--primary-bright); }
+    .sec-h2 { font-family: var(--serif); font-size: clamp(34px, 4vw, 52px); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em; }
+    .sec-lead { font-size: 15px; color: var(--muted); max-width: 46ch; }
+    .section--dark .sec-lead { color: rgba(255, 255, 255, 0.70); }
+
+    .photo-frame { position: relative; overflow: hidden; background: var(--surface); }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+    .photo-frame:hover img { transform: scale(1.03); }
+
+    /* Book a Service — Elevated Luxury Interactive Booking Studio */
+    .split-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 56px); align-items: stretch; }
+    .booking-studio {
+      display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: clamp(24px, 3.5vw, 44px); align-items: stretch;
+    }
+    .booking-visual-col { display: flex; flex-direction: column; gap: 16px; }
+    .services-photo { flex: 1; min-height: 430px; position: relative; border: 1px solid var(--hairline); }
+    .city-overlay-bar {
+      position: absolute; top: 16px; left: 16px; right: 16px; z-index: 4;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .city-seg {
+      display: inline-flex; background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--hairline); padding: 3px;
+    }
+    .city-seg button {
+      padding: 6px 12px; font-size: 12px; font-weight: 500; color: var(--muted);
+      transition: all 0.2s;
+    }
+    .city-seg button.active { background: var(--primary); color: #FFFFFF; }
+    .live-avail-badge {
+      padding: 6px 12px; background: rgba(9, 9, 11, 0.84); color: #FFFFFF;
+      font-size: 11.5px; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary-bright); }
+
+    .booking-console {
+      background: var(--surface); border: 1px solid var(--hairline);
+      padding: clamp(20px, 2.8vw, 32px); display: flex; flex-direction: column; gap: 22px;
+    }
+    .console-step-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 10px;
+    }
+    .console-step-label strong { color: var(--ink); font-weight: 600; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 7px 13px; font-size: 12.5px; border: 1px solid var(--hairline);
+      background: #FFFFFF; color: var(--muted); transition: all 0.2s;
+    }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+
+    .service-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .svc-card {
+      text-align: left; padding: 15px 16px; background: #FFFFFF;
+      border: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s;
+    }
+    .svc-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .svc-card.selected {
+      border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary);
+      background: #F4FBFB;
+    }
+    .svc-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: var(--primary); font-weight: 500; }
+    .svc-card h3 { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.15; color: var(--ink); }
+    .svc-card-meta { font-size: 12px; color: var(--muted); }
+    .svc-card-foot {
+      margin-top: auto; padding-top: 8px; border-top: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; align-items: baseline; font-size: 13px;
+    }
+    .svc-card-foot strong { font-size: 14.5px; color: var(--ink); }
+    .svc-card-foot span { font-size: 11.5px; color: var(--muted-soft); }
+
+    .slot-picker-box {
+      background: #FFFFFF; border: 1px solid var(--hairline); padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .slot-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .day-pill, .time-pill {
+      padding: 9px 10px; border: 1px solid var(--hairline); background: var(--bg);
+      text-align: center; font-size: 12px; color: var(--ink); transition: all 0.2s;
+    }
+    .day-pill strong { display: block; font-size: 13px; font-weight: 600; }
+    .day-pill span { font-size: 11px; color: var(--muted); }
+    .day-pill:hover, .time-pill:hover { border-color: var(--primary); }
+    .day-pill.selected, .time-pill.selected {
+      background: var(--primary); border-color: var(--primary); color: #FFFFFF;
+    }
+    .day-pill.selected span { color: rgba(255, 255, 255, 0.8); }
+    .slot-times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .booking-confirm-bar {
+      background: var(--dark); color: #FFFFFF; padding: 16px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .confirm-summary strong { display: block; font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.15; }
+    .confirm-summary span { font-size: 12px; color: var(--primary-bright); }
+    .confirm-receipt {
+      display: none; padding: 14px 16px; background: #ECF7F6;
+      border: 1px solid var(--primary); color: var(--ink); font-size: 13px;
+    }
+    .confirm-receipt.show { display: block; }
+    .price-val { font-size: 14px; font-weight: 600; }
+
+    /* Our Story — Hannah Chika Diei */
+    .founder-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: clamp(28px, 4vw, 56px); align-items: start; }
+    .ceo-photo { aspect-ratio: 4 / 5; }
+    .manifesto-quote {
+      font-family: var(--serif); font-size: clamp(26px, 2.7vw, 38px);
+      font-weight: 400; font-style: italic; line-height: 1.24; margin-bottom: 16px;
+    }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--hairline);
+    }
+    .pillar h4 { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--primary); margin-bottom: 6px; }
+    .pillar p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
+    /* Marketplace */
+    .market-banner { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; margin-bottom: 32px; align-items: stretch; }
+    .market-editorial-photo { aspect-ratio: 16 / 9; }
+    .market-editorial-copy {
+      background: var(--surface); border: 1px solid var(--hairline);
+      padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .market-editorial-copy h3 { font-family: var(--serif); font-size: clamp(28px, 2.8vw, 38px); font-weight: 400; line-height: 1.12; }
+    .market-editorial-copy p { font-size: 14px; color: var(--muted); }
+
+    .prod-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .prod-card {
+      background: var(--bg); border: 1px solid var(--hairline);
+      display: flex; flex-direction: column;
+      transition: transform 0.25s var(--ease), border-color 0.25s;
+    }
+    .prod-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .prod-stage {
+      aspect-ratio: 4 / 4.2; background: var(--surface);
+      display: grid; place-items: center; padding: 18px; overflow: hidden;
+    }
+    .prod-stage img { width: 88%; height: 88%; object-fit: contain; transition: transform 0.4s var(--ease); }
+    .prod-card:hover .prod-stage img { transform: scale(1.04); }
+    .prod-info { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .prod-cat { font-size: 11px; color: var(--primary); font-weight: 500; }
+    .prod-name { font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.15; }
+    .prod-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* Nuvylux Intelligence (Real Section 6 on nuvylux.com.ng: #09090B + #50BEBF) */
+    .ai-photo { min-height: 440px; border: 1px solid var(--hairline-dark); background: var(--dark-card); }
+    .ai-steps-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .ai-step-card {
+      padding: 24px; border: 1px solid var(--hairline-dark); background: var(--dark-card);
+      display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: baseline;
+      transition: border-color 0.2s;
+    }
+    .ai-step-card:hover { border-color: var(--primary-bright); }
+    .ai-num { font-family: var(--serif); font-size: 28px; color: var(--primary-bright); }
+    .ai-step-card h3 { font-family: var(--serif); font-size: 26px; font-weight: 400; margin-bottom: 4px; }
+    .ai-step-card p { font-size: 14px; color: rgba(255, 255, 255, 0.68); }
+
+    /* Ecosystem — One platform, five paths */
+    .paths-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .path-btn {
+      text-align: left; padding: 18px; border: 1px solid var(--hairline); background: var(--bg);
+      transition: all 0.2s;
+    }
+    .path-btn:hover { border-color: var(--ink); }
+    .path-btn.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .path-btn strong { display: block; font-family: var(--serif); font-size: 22px; font-weight: 500; margin-top: 6px; }
+    .path-btn span { font-size: 12px; opacity: 0.7; }
+    .path-detail {
+      margin-top: 16px; padding: 22px 24px; border: 1px solid var(--hairline); background: var(--surface);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      font-size: 15px;
+    }
+
+    /* Join Us — Exact Solid Deep Teal (#006B68) Band */
+    .join-band { background: var(--primary); color: #FFFFFF; padding: clamp(56px, 6.5vw, 92px) 0; }
+    .join-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .join-title { font-family: var(--serif); font-size: clamp(36px, 4.6vw, 60px); font-weight: 400; line-height: 1.04; }
+    .join-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Footer — Exact Near-Black (#09090B) */
+    .site-footer { background: var(--dark); color: #FFFFFF; padding: 60px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; padding-bottom: 36px; border-bottom: 1px solid var(--hairline-dark); }
+    .footer-col h5 { font-size: 12px; color: var(--primary-bright); margin-bottom: 12px; font-weight: 500; }
+    .footer-col ul { list-style: none; display: grid; gap: 9px; font-size: 13.5px; color: rgba(255, 255, 255, 0.68); }
+    .footer-col a:hover { color: #FFFFFF; }
+    .footer-bottom { padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12px; color: rgba(255, 255, 255, 0.52); }
+
+    /* Bag Drawer */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(9, 9, 11, 0.52);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 95;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; height: 100vh; width: min(440px, 94vw);
+      background: #FFFFFF; color: var(--ink); z-index: 100;
+      transform: translateX(102%); transition: transform 0.32s var(--ease);
+      display: flex; flex-direction: column; border-left: 1px solid var(--hairline);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 20px 24px; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-head h3 { font-family: var(--serif); font-size: 28px; font-weight: 500; }
+    .drawer-body { padding: 22px 24px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    .drawer-foot { padding: 18px 24px; border-top: 1px solid var(--hairline); background: var(--surface); }
+    .bag-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+
+    .toast {
+      position: fixed; left: 20px; bottom: 20px; z-index: 120;
+      padding: 11px 18px; background: var(--dark); color: #FFFFFF;
+      border: 1px solid var(--primary-bright); font-size: 13px;
+      opacity: 0; transform: translateY(8px); pointer-events: none; transition: all 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      .split-grid, .booking-studio, .market-banner, .founder-grid { grid-template-columns: 1fr; }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .paths-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero-scroll-track { height: 225dvh; }
+      .brand-name { font-size: 18px; letter-spacing: 0.12em; }
+      .hdr-actions .btn-primary { display: none; }
+      .plane-hero-top { top: 82px; left: 18px; right: 18px; max-width: none; }
+      .hero-h1 { font-size: 2.2rem; }
+      .plane-orbit-stage { padding-top: 15vh; }
+      .plane-focal { height: clamp(285px, 53dvh, 415px); bottom: 64px; }
+      .plane-base-back { height: clamp(106px, 15.5dvh, 146px); bottom: 18px; }
+      .plane-base-left, .plane-base-right { height: clamp(102px, 14.5dvh, 138px); }
+      .service-cards-grid, .slot-days, .slot-times { grid-template-columns: repeat(2, 1fr); }
+      .prod-grid, .paths-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll-track { height: 100dvh; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Nuvylux Home">
+        <span class="brand-logo-badge"><img src="assets/real/nuvylux-mark.webp" alt="Nuvylux mark" /></span>
+        <span class="brand-name">NUVYLUX</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#story">About</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#intelligence">Intelligence</a>
+        <a href="#ecosystem">Ecosystem</a>
+      </nav>
+
+      <div class="hdr-actions">
+        <button class="icon-btn" id="openBagBtn" aria-label="Open shopping bag">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 8h12l1 12H5L6 8Z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="bag-badge" id="bagCount">0</span>
+        </button>
+        <a href="#services" class="btn btn-primary">Join now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 7-PLANE LAYERED HERO: Crisp White Canvas, Top-Left Corner Title, Calm Spinning Products, Clean Focal Reveal & Nuvylux-Teal Underated Waves -->
+    <section class="hero-scroll-track" id="heroTrack">
+      <div class="hero" id="heroStage">
+        <div class="plane plane-backdrop"><img src="assets/hero/backdrop.webp?v=3" alt="" fetchpriority="high" decoding="async" /></div>
+        <div class="plane plane-ambient" id="planeAmbient"></div>
+        <div class="plane plane-silk plane-silk-left" id="planeSilkL"><img src="assets/hero/atmo-silk-left.webp?v=2" alt="" decoding="async" /></div>
+        <div class="plane plane-silk plane-silk-right" id="planeSilkR"><img src="assets/hero/atmo-silk-right.webp?v=2" alt="" decoding="async" /></div>
+        <div class="plane plane-flank-left" id="planeFlankL"><img src="assets/hero/flank-left.webp?v=4" alt="" decoding="async" /></div>
+        <div class="plane plane-flank-right" id="planeFlankR"><img src="assets/hero/flank-right.webp?v=4" alt="" decoding="async" /></div>
+        <div class="plane plane-wordmark" id="planeWordmark"><div class="wordmark-text">NUVYLUX</div></div>
+        <div class="plane plane-base-back" id="planeBaseBack"><img src="assets/hero/base-back.webp?v=2" alt="" decoding="async" /></div>
+
+        <!-- Refined Sculptural Focal Bottle (Zero floating text clutter on reveal!) -->
+        <div class="plane plane-focal" id="planeFocal">
+          <div class="focal-wrap">
+            <img class="focal-img focal-sharp" id="imgFocalSharp" src="assets/hero/focal-padded.webp?v=5" alt="Nuvylux signature bottle" decoding="async" />
+            <img class="focal-img focal-blur" id="imgFocalBlur" src="assets/hero/focal-blur.webp?v=5" alt="" decoding="async" />
+          </div>
+        </div>
+
+        <div class="plane plane-opening-mist" id="planeMist"></div>
+        <div class="plane plane-base-left" id="planeBaseL"><img src="assets/hero/base-left.webp?v=2" alt="" decoding="async" /></div>
+        <div class="plane plane-base-right" id="planeBaseR"><img src="assets/hero/base-right.webp?v=2" alt="" decoding="async" /></div>
+        <div class="plane plane-floor-anchor"></div>
+
+        <!-- Calm Spinning 3D Product Showcase with Live Prices (Zero dancing/bobbing) -->
+        <div class="plane plane-orbit-stage" id="orbitStage" aria-label="Drag to rotate curated products">
+          <div class="orbit-scene" id="orbitScene"></div>
+        </div>
+
+        <!-- Minimal Top-Left Corner Headline (Clear focus, zero clash with center products) -->
+        <div class="plane plane-hero-top" id="planeHeroTop">
+          <h1 class="hero-h1">The new light of <em>luxury.</em></h1>
+          <div class="hero-corner-cta">
+            <a href="#services" class="btn btn-primary">Book a service</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Luxury Slot Booking Studio (Real Nuvylux services.webp) -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Expert professionals</div>
+            <h2 class="sec-h2">Book a service</h2>
+          </div>
+          <p class="sec-lead">Select your city, choose a verified Nuvylux specialist, and reserve an appointment slot directly.</p>
+        </div>
+
+        <div class="booking-studio">
+          <div class="booking-visual-col">
+            <div class="photo-frame services-photo">
+              <div class="city-overlay-bar">
+                <div class="city-seg" id="citySeg" role="tablist" aria-label="Select city">
+                  <button class="active" data-city="Lagos">Lagos</button>
+                  <button data-city="Abuja">Abuja</button>
+                  <button data-city="Ibadan">Ibadan</button>
+                </div>
+                <span class="live-avail-badge"><span class="live-dot"></span><span id="cityAvailText">Verified slots open in Lagos</span></span>
+              </div>
+              <img src="assets/real/services.webp" alt="A Nuvylux professional delivering a beauty service" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <div class="booking-console">
+            <div>
+              <div class="console-step-label">
+                <strong>1. Choose a treatment</strong>
+                <span id="svcCountNote">Showing verified specialists</span>
+              </div>
+              <div class="filter-row" id="serviceFilters">
+                <button class="chip active" data-cat="All">All</button>
+                <button class="chip" data-cat="Hair">Hair</button>
+                <button class="chip" data-cat="Makeup">Makeup</button>
+                <button class="chip" data-cat="Skincare">Skincare</button>
+                <button class="chip" data-cat="Styling">Styling</button>
+                <button class="chip" data-cat="Nails">Nails &amp; Lashes</button>
+              </div>
+            </div>
+
+            <div class="service-cards-grid" id="serviceList"></div>
+
+            <div class="slot-picker-box">
+              <div>
+                <div class="console-step-label">
+                  <strong>2. Pick date &amp; time slot</strong>
+                  <span id="slotDurationLabel">75 min session</span>
+                </div>
+                <div class="slot-days" id="slotDays"></div>
+              </div>
+              <div class="slot-times" id="slotTimes"></div>
+            </div>
+
+            <div class="booking-confirm-bar">
+              <div class="confirm-summary">
+                <strong id="confirmSvcName">Clinical Glow &amp; Barrier Facial</strong>
+                <span id="confirmSlotMeta">Mon 28 Dec · 10:00 AM · Victoria Island, Lagos · ₦45,000</span>
+              </div>
+              <button class="btn btn-primary" id="confirmBookingBtn" onclick="confirmBooking()">Reserve slot</button>
+            </div>
+            <div class="confirm-receipt" id="confirmReceipt" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Our Story — Hannah Chika Diei (Real Nuvylux ceo.webp) -->
+    <section class="section section--surface" id="story">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Our story</div>
+            <h2 class="sec-h2">A house built on transformation</h2>
+          </div>
+          <p class="sec-lead">Part of the Auranova Group — uniting beauty, fashion, and innovation across modern Africa.</p>
+        </div>
+
+        <div class="founder-grid">
+          <div class="photo-frame ceo-photo">
+            <img src="assets/real/ceo.webp" alt="Hannah Chika Diei, Founder and CEO of Nuvylux" loading="lazy" decoding="async" />
+          </div>
+
+          <div>
+            <blockquote class="manifesto-quote">
+              “To illuminate a new era of beauty and innovation, where creativity, technology and culture merge to redefine modern luxury globally.”
+            </blockquote>
+            <p style="font-size:15px; font-weight:600;">Hannah Chika Diei</p>
+            <p style="font-size:13px; color:var(--muted);">Founder &amp; CEO, Nuvylux</p>
+
+            <div class="pillars-grid">
+              <div class="pillar">
+                <h4>AI BeautyTech</h4>
+                <p>Intelligent skin analysis and personalised beauty recommendations tailored to melanin-rich skin.</p>
+              </div>
+              <div class="pillar">
+                <h4>Fashion Innovation</h4>
+                <p>Curated collections, ateliers, and contemporary houses presented in one refined digital destination.</p>
+              </div>
+              <div class="pillar">
+                <h4>Creator Community</h4>
+                <p>Verified professionals, masterclasses through Academy, and editorial storytelling through Studio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The Marketplace (Real Nuvylux marketplace.webp + Interactive Bag) -->
+    <section class="section" id="marketplace">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">The marketplace</div>
+            <h2 class="sec-h2">Shop the collection</h2>
+          </div>
+          <p class="sec-lead">Curated skincare, fragrance, makeup, and beauty essentials from verified Nuvylux brands.</p>
+        </div>
+
+        <div class="market-banner">
+          <div class="photo-frame market-editorial-photo">
+            <img src="assets/real/marketplace.webp" alt="Curated beauty and fashion products from Nuvylux brands" loading="lazy" decoding="async" />
+          </div>
+          <div class="market-editorial-copy">
+            <div>
+              <h3>Curated luxury, verified for quality.</h3>
+              <p style="margin-top:12px;">Shop vetted beauty, skincare, fashion, and lifestyle pieces with direct checkout and nationwide delivery across Lagos, Abuja, and Ibadan.</p>
+            </div>
+            <div>
+              <button class="btn btn-dark" onclick="openBag()">View bag (<span id="bagInlineCount">0</span>)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-grid" id="prodGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Nuvylux Intelligence (Real Section 6 on nuvylux.com.ng: #09090B + #50BEBF + real ai.webp) -->
+    <section class="section section--dark" id="intelligence">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">Nuvylux Intelligence</div>
+            <h2 class="sec-h2">Smart skin. Smarter beauty.</h2>
+          </div>
+          <p class="sec-lead">AI-driven skin consultations connecting your unique profile directly to verified specialists and curated routines.</p>
+        </div>
+
+        <div class="split-grid">
+          <div class="photo-frame ai-photo">
+            <img src="assets/real/ai.webp" alt="The Nuvylux AI skin analysis experience" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="ai-steps-stack">
+            <div class="ai-step-card">
+              <div class="ai-num">01</div>
+              <div>
+                <h3>Scan</h3>
+                <p>Capture clear skin texture, hydration levels, and tone balance in seconds.</p>
+              </div>
+            </div>
+            <div class="ai-step-card">
+              <div class="ai-num">02</div>
+              <div>
+                <h3>Analyse</h3>
+                <p>Evaluate sensitivities, climate factors, and routine priorities with precision.</p>
+              </div>
+            </div>
+            <div class="ai-step-card">
+              <div class="ai-num">03</div>
+              <div>
+                <h3>Match</h3>
+                <p>Receive tailored marketplace formulas and book verified professionals who match your profile.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: The Ecosystem — One Platform, Five Paths -->
+    <section class="section" id="ecosystem">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">The ecosystem</div>
+            <h2 class="sec-h2">One platform, five paths</h2>
+          </div>
+          <p class="sec-lead">Built for clients, verified professionals, brands, independent artisans, and curators.</p>
+        </div>
+
+        <div class="paths-grid" id="pathsGrid"></div>
+        <div class="path-detail" id="pathDetail"></div>
+      </div>
+    </section>
+
+    <!-- Section 7: Join Us — Exact Solid Deep Teal (#006B68) -->
+    <section class="join-band">
+      <div class="wrap join-inner">
+        <div>
+          <div style="font-size:13px; color:var(--primary-bright); margin-bottom:10px;">Join us</div>
+          <h2 class="join-title">Join the Nuvylux movement.</h2>
+        </div>
+        <div class="join-actions">
+          <a href="#services" class="btn btn-light">Create an account</a>
+          <a href="#ecosystem" class="btn btn-outline-light">Apply as a creator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="footer-logo-img" src="assets/real/nuvylux-logo.webp" alt="NUVYLUX" loading="lazy" />
+          <p style="font-size:13.5px; color:rgba(255,255,255,0.68); max-width:34ch;">
+            The new light of luxury. Beauty, fashion and innovation, in one house.
+          </p>
+          <p style="margin-top:12px; font-size:12px; color:var(--primary-bright);">Lagos — Abuja — Ibadan</p>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#marketplace">Marketplace</a></li>
+            <li><a href="#intelligence">Nuvylux Intelligence</a></li>
+            <li><a href="#ecosystem">Ecosystem</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#story">About Nuvylux</a></li>
+            <li><a href="#story">Auranova Group</a></li>
+            <li><a href="#story">Academy &amp; Studio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul>
+            <li><a href="mailto:nuvyluxgroup@gmail.com">nuvyluxgroup@gmail.com</a></li>
+            <li><a href="tel:+2348027836001">+234 802 783 6001</a></li>
+            <li><a href="#top">@nuvylux · Lagos, Nigeria</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nuvylux. All rights reserved. · Lagos, Nigeria</span>
+        <span>Part of the Auranova Group</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="backdrop" id="backdrop" onclick="closeBag()"></div>
+  <aside class="drawer" id="bagDrawer" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h3>Your bag</h3>
+      <button class="icon-btn" onclick="closeBag()" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-body" id="bagBody"></div>
+    <div class="drawer-foot">
+      <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size:15px;">
+        <span>Subtotal</span>
+        <strong id="bagTotal">₦0</strong>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="notify('Checkout ready to connect to Nuvylux backend')">Proceed to checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { id: 'p1', img: 'assets/products/prod-1.webp?v=4', name: 'Fluted Teal Niacinamide Serum', cat: 'Skincare', price: 34500 },
+      { id: 'p2', img: 'assets/products/prod-2.webp?v=4', name: 'Aurelia Faceted Extrait Parfum', cat: 'Fragrance', price: 95000 },
+      { id: 'p3', img: 'assets/products/prod-3.webp?v=4', name: 'Nuvylux Microcurrent Light Wand', cat: 'BeautyTech', price: 68000 },
+      { id: 'p4', img: 'assets/products/prod-4.webp?v=4', name: 'Emerald Calfskin Mini Bag', cat: 'Fashion', price: 145000 }
+    ];
+
+    const services = [
+      { id: 's1', name: 'Clinical Glow & Barrier Facial', studio: 'Adaora Skin Atelier', cat: 'Skincare', city: 'Lagos', area: 'Victoria Island', price: '₦45,000', dur: '75 min' },
+      { id: 's2', name: 'Editorial & Bridal Makeup', studio: 'Maison Kemi Beauty', cat: 'Makeup', city: 'Lagos', area: 'Lekki Phase 1', price: '₦85,000', dur: '90 min' },
+      { id: 's3', name: 'Private Wardrobe Styling', studio: 'Tomiwa Edit House', cat: 'Styling', city: 'Lagos', area: 'Ikoyi', price: '₦120,000', dur: '120 min' },
+      { id: 's4', name: 'Silk Press & Scalp Therapy', studio: 'Sora Hair Architecture', cat: 'Hair', city: 'Lagos', area: 'Victoria Island', price: '₦55,000', dur: '105 min' },
+      { id: 's5', name: 'Silk Press & Lace Melt', studio: 'Sora Hair Abuja', cat: 'Hair', city: 'Abuja', area: 'Wuse II', price: '₦55,000', dur: '120 min' },
+      { id: 's6', name: 'Harmattan Barrier Facial', studio: 'Maitama Derm Edit', cat: 'Skincare', city: 'Abuja', area: 'Maitama', price: '₦50,000', dur: '75 min' },
+      { id: 's7', name: 'Luxury Soft-Glam Session', studio: 'Zaria Beauty Bar', cat: 'Makeup', city: 'Abuja', area: 'Wuse II', price: '₦75,000', dur: '90 min' },
+      { id: 's8', name: 'Structured Gel & Lash Lift', studio: 'Zuri Brow & Nail Lab', cat: 'Nails', city: 'Ibadan', area: 'Bodija', price: '₦30,000', dur: '60 min' },
+      { id: 's9', name: 'Botanical Radiance Facial', studio: 'Jericho Skin Room', cat: 'Skincare', city: 'Ibadan', area: 'Jericho', price: '₦35,000', dur: '60 min' }
+    ];
+
+    const slotDaysData = [
+      { day: 'Mon', date: '28 Dec' },
+      { day: 'Tue', date: '29 Dec' },
+      { day: 'Wed', date: '30 Dec' },
+      { day: 'Thu', date: '31 Dec' }
+    ];
+    const slotTimesData = ['10:00 AM', '12:30 PM', '3:00 PM', '5:30 PM'];
+    let curCity = 'Lagos', curCat = 'All', selectedSvcId = 's1', selectedDay = 'Mon 28 Dec', selectedTime = '10:00 AM';
+
+    const paths = [
+      { n: '01', name: 'The Visionary', sub: 'Clients', desc: 'Discover and book verified beauty and fashion professionals backed by AI-driven skin consultations.' },
+      { n: '02', name: 'The Architect', sub: 'Professionals', desc: 'Offer your craft, undergo verification, manage client bookings, and scale your personal brand.' },
+      { n: '03', name: 'The Brand', sub: 'Businesses', desc: 'List and sell curated skincare, makeup, fashion, or beauty tech products inside our marketplace.' },
+      { n: '04', name: 'The Artisan', sub: 'Makers', desc: 'Showcase handcrafted and bespoke pieces directly to luxury collectors nationwide.' },
+      { n: '05', name: 'The Curator', sub: 'Creators', desc: 'Monetize your visual eye through curated edits, visual studio campaigns, and brand collaborations.' }
+    ];
+
+    const fmt = n => '₦' + n.toLocaleString('en-NG');
+    let bag = [];
+
+    function notify(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+    function openBag() {
+      document.getElementById('backdrop').classList.add('open');
+      document.getElementById('bagDrawer').classList.add('open');
+    }
+    function closeBag() {
+      document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('bagDrawer').classList.remove('open');
+    }
+    function addBag(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      bag.push(item);
+      document.getElementById('bagCount').textContent = bag.length;
+      document.getElementById('bagInlineCount').textContent = bag.length;
+      renderBag();
+      notify(`Added ${item.name} (${fmt(item.price)})`);
+    }
+    function removeBag(i) {
+      bag.splice(i, 1);
+      document.getElementById('bagCount').textContent = bag.length;
+      document.getElementById('bagInlineCount').textContent = bag.length;
+      renderBag();
+    }
+    function renderBag() {
+      const b = document.getElementById('bagBody');
+      if (!bag.length) {
+        b.innerHTML = '<p style="font-size:14px; color:var(--muted);">Your bag is empty. Select any product to add it here.</p>';
+        document.getElementById('bagTotal').textContent = '₦0';
+        return;
+      }
+      b.innerHTML = bag.map((it, idx) => `
+        <div class="bag-line">
+          <div>
+            <div style="font-size:11px; color:var(--primary);">${it.cat}</div>
+            <div style="font-family:var(--serif); font-size:20px;">${it.name}</div>
+            <div style="font-size:13px; color:var(--muted);">${fmt(it.price)}</div>
+          </div>
+          <button class="btn btn-outline" style="padding:6px 12px; font-size:11px;" onclick="removeBag(${idx})">Remove</button>
+        </div>
+      `).join('');
+      document.getElementById('bagTotal').textContent = fmt(bag.reduce((s, x) => s + x.price, 0));
+    }
+
+    function renderServices() {
+      let list = services.filter(s => s.city === curCity && (curCat === 'All' || s.cat === curCat));
+      if (!list.length) list = services.filter(s => curCat === 'All' || s.cat === curCat);
+      if (!list.some(s => s.id === selectedSvcId) && list.length) selectedSvcId = list[0].id;
+      document.getElementById('cityAvailText').textContent = `Verified slots open in ${curCity}`;
+      document.getElementById('svcCountNote').textContent = `${list.length} verified specialist${list.length === 1 ? '' : 's'} available`;
+
+      document.getElementById('serviceList').innerHTML = list.slice(0, 4).map(s => `
+        <button class="svc-card ${s.id === selectedSvcId ? 'selected' : ''}" onclick="selectService('${s.id}')">
+          <div class="svc-card-top">
+            <span>${s.cat}</span>
+            <span>● Verified</span>
+          </div>
+          <h3>${s.name}</h3>
+          <div class="svc-card-meta">${s.studio} · ${s.area}, ${s.city}</div>
+          <div class="svc-card-foot">
+            <strong>${s.price}</strong>
+            <span>${s.dur}</span>
+          </div>
+        </button>
+      `).join('');
+      updateBookingBar();
+    }
+
+    function selectService(id) {
+      selectedSvcId = id;
+      document.getElementById('confirmReceipt').classList.remove('show');
+      renderServices();
+    }
+
+    function renderSlotPickers() {
+      document.getElementById('slotDays').innerHTML = slotDaysData.map(d => {
+        const val = `${d.day} ${d.date}`;
+        return `<button class="day-pill ${selectedDay === val ? 'selected' : ''}" onclick="pickDay('${val}')"><strong>${d.day}</strong><span>${d.date}</span></button>`;
+      }).join('');
+      document.getElementById('slotTimes').innerHTML = slotTimesData.map(t => `
+        <button class="time-pill ${selectedTime === t ? 'selected' : ''}" onclick="pickTime('${t}')">${t}</button>
+      `).join('');
+    }
+    function pickDay(v) { selectedDay = v; document.getElementById('confirmReceipt').classList.remove('show'); renderSlotPickers(); updateBookingBar(); }
+    function pickTime(v) { selectedTime = v; document.getElementById('confirmReceipt').classList.remove('show'); renderSlotPickers(); updateBookingBar(); }
+
+    function updateBookingBar() {
+      const s = services.find(x => x.id === selectedSvcId) || services[0];
+      document.getElementById('slotDurationLabel').textContent = `${s.dur} · ${s.studio}`;
+      document.getElementById('confirmSvcName').textContent = s.name;
+      document.getElementById('confirmSlotMeta').textContent = `${selectedDay} · ${selectedTime} · ${s.area}, ${s.city} · ${s.price}`;
+    }
+
+    function confirmBooking() {
+      const s = services.find(x => x.id === selectedSvcId) || services[0];
+      const rec = document.getElementById('confirmReceipt');
+      rec.innerHTML = `<strong>Slot reserved:</strong> ${s.name} with <strong>${s.studio}</strong> on <strong>${selectedDay} at ${selectedTime}</strong> (${s.area}, ${s.city}) — <strong>${s.price}</strong>.`;
+      rec.classList.add('show');
+      notify(`Reserved ${selectedDay} · ${selectedTime}`);
+    }
+
+    function renderProducts() {
+      document.getElementById('prodGrid').innerHTML = products.map(p => `
+        <article class="prod-card">
+          <div class="prod-stage"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" /></div>
+          <div class="prod-info">
+            <span class="prod-cat">${p.cat}</span>
+            <h3 class="prod-name">${p.name}</h3>
+            <div class="prod-foot">
+              <strong class="price-val">${fmt(p.price)}</strong>
+              <button class="btn btn-primary" style="padding:8px 14px; font-size:12px;" onclick="addBag('${p.id}')">Add to bag</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPaths(idx = 0) {
+      document.getElementById('pathsGrid').innerHTML = paths.map((p, i) => `
+        <button class="path-btn ${i === idx ? 'active' : ''}" onclick="renderPaths(${i})">
+          <span>${p.n} · ${p.sub}</span>
+          <strong>${p.name}</strong>
+        </button>
+      `).join('');
+      const c = paths[idx];
+      document.getElementById('pathDetail').innerHTML = `
+        <span><strong>${c.name}:</strong> ${c.desc}</span>
+        <button class="btn btn-primary" style="padding:9px 16px; font-size:12px;" onclick="notify('Selected ${c.name} track')">Get started</button>
+      `;
+    }
+
+    // Calm, steady 3D horizontal product orbit (ZERO distracting vertical bobbing!)
+    const orbitScene = document.getElementById('orbitScene');
+    const orbitNodes = products.map(p => {
+      const el = document.createElement('div');
+      el.className = 'orbit-item';
+      el.innerHTML = `<img src="${p.img}" alt="${p.name}" decoding="async" /><span class="orbit-price-pill">${p.name} · ${fmt(p.price)}</span>`;
+      el.addEventListener('click', () => { if (dragDist < 8) addBag(p.id); });
+      orbitScene.appendChild(el);
+      return el;
+    });
+
+    let orbitAngle = 0.44, targetOrbit = 0.44;
+    let isDragging = false, isHovered = false, dragStartX = 0, dragStartY = 0, dragLastX = 0, dragDist = 0;
+    let smoothP = 0, lastScrollY = window.scrollY;
+    const pointer = { tx: 0, ty: 0, x: 0, y: 0 };
+
+    const orbitStage = document.getElementById('orbitStage');
+    orbitStage.addEventListener('pointerenter', () => { isHovered = true; });
+    orbitStage.addEventListener('pointerleave', () => { isHovered = false; });
+    orbitStage.addEventListener('pointerdown', e => {
+      isDragging = true; dragStartX = dragLastX = e.clientX; dragStartY = e.clientY; dragDist = 0;
+    });
+    window.addEventListener('pointermove', e => {
+      const rect = document.getElementById('heroStage').getBoundingClientRect();
+      if (rect.width > 0 && !isDragging) {
+        pointer.tx = (e.clientX / rect.width - 0.5) * 2;
+        pointer.ty = (e.clientY / rect.height - 0.5) * 2;
+      }
+      if (!isDragging) return;
+      const totX = Math.abs(e.clientX - dragStartX), totY = Math.abs(e.clientY - dragStartY);
+      if (e.pointerType === 'touch' && totY > totX && totY > 10) { isDragging = false; return; }
+      const dx = e.clientX - dragLastX;
+      dragDist += Math.abs(dx);
+      targetOrbit += dx * 0.006;
+      dragLastX = e.clientX;
+    }, { passive: true });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+    window.addEventListener('pointercancel', () => { isDragging = false; });
+
+    document.getElementById('openBagBtn').addEventListener('click', openBag);
+    document.querySelectorAll('#citySeg button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#citySeg button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curCity = btn.dataset.city;
+        document.getElementById('confirmReceipt').classList.remove('show');
+        renderServices();
+      });
+    });
+    document.querySelectorAll('#serviceFilters .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#serviceFilters .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        curCat = btn.dataset.cat;
+        document.getElementById('confirmReceipt').classList.remove('show');
+        renderServices();
+      });
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBag(); });
+
+    renderServices();
+    renderSlotPickers();
+    renderProducts();
+    renderBag();
+    renderPaths(0);
+
+    // 60fps Scroll Choreography using exact Underated Lekki Bridge smooth wave equations!
+    const clamp01 = v => Math.max(0, Math.min(1, v));
+    const mapR = (v, a, b) => clamp01((v - a) / (b - a));
+    const easeInOutSine = t => -(Math.cos(Math.PI * t) - 1) / 2;
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+    const els = {
+      track: document.getElementById('heroTrack'),
+      ambient: document.getElementById('planeAmbient'),
+      silkL: document.getElementById('planeSilkL'),
+      silkR: document.getElementById('planeSilkR'),
+      flankL: document.getElementById('planeFlankL'),
+      flankR: document.getElementById('planeFlankR'),
+      wordmark: document.getElementById('planeWordmark'),
+      focal: document.getElementById('planeFocal'),
+      focalSharp: document.getElementById('imgFocalSharp'),
+      focalBlur: document.getElementById('imgFocalBlur'),
+      mist: document.getElementById('planeMist'),
+      baseL: document.getElementById('planeBaseL'),
+      baseR: document.getElementById('planeBaseR'),
+      baseBack: document.getElementById('planeBaseBack'),
+      orbitStage: document.getElementById('orbitStage'),
+      heroTop: document.getElementById('planeHeroTop')
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('view') === 'booking') { document.getElementById('heroTrack').style.display = 'none'; }
+    let forcedP = params.has('p') ? parseFloat(params.get('p')) : null;
+    if (forcedP !== null) {
+      smoothP = forcedP;
+      window.addEventListener('wheel', () => { forcedP = null; }, { once: true, passive: true });
+      window.addEventListener('touchstart', () => { forcedP = null; }, { once: true, passive: true });
+    }
+
+    let lastT = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      if (document.hidden) { lastT = now; return; }
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+
+      const trackH = els.track.offsetHeight;
+      if (forcedP === null && window.scrollY > trackH + 160) return;
+
+      const maxScroll = Math.max(1, trackH - window.innerHeight);
+      const targetP = forcedP !== null ? forcedP : clamp01(window.scrollY / maxScroll);
+      const sd = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      if (!isDragging && Math.abs(sd) < 260 && Math.abs(sd) > 0.5) targetOrbit += sd * 0.0014;
+
+      smoothP += (targetP - smoothP) * Math.min(1, dt * 10);
+      pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 6);
+      pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 6);
+
+      const p = smoothP;
+      const isMob = window.innerWidth <= 768;
+      const tSec = now * 0.001;
+
+      // 1. Top-Left Corner Headline smoothly exits on scroll
+      const topOut = easeOutCubic(mapR(p, 0.06, 0.36));
+      els.heroTop.style.opacity = (1 - topOut).toFixed(3);
+      els.heroTop.style.transform = `translate3d(0, ${(-topOut * 36).toFixed(1)}px, 0)`;
+      els.heroTop.style.visibility = topOut >= 0.99 ? 'hidden' : 'visible';
+
+      // 2. Opening Ambient Light Veil + Living Wavy Draped Silk & Gold Canopy (continuous organic breeze waves!)
+      els.ambient.style.opacity = (1 - easeOutCubic(mapR(p, 0.10, 0.48))).toFixed(3);
+      const silkE = easeInOutSine(mapR(p, 0.08, 0.66));
+      const silkOp = (0.16 + silkE * 0.78).toFixed(3);
+      // Out-of-phase organic fabric wave ripples: anchored at top corners, billowing through the drape belly
+      const wL1 = Math.sin(tSec * 1.15);
+      const wL2 = Math.cos(tSec * 0.68);
+      const wR1 = Math.sin(tSec * 1.05 + 1.35);
+      const wR2 = Math.cos(tSec * 0.74 + 0.9);
+      const sxL = (-(1 - silkE) * 14).toFixed(2);
+      const sxR = ((1 - silkE) * 14).toFixed(2);
+      const silkPxL = (wL2 * 9 - pointer.x * 8 * silkE).toFixed(1);
+      const silkPxR = (wR2 * 9 - pointer.x * 8 * silkE).toFixed(1);
+      const silkPyL = ((1 - silkE) * -18 + wL1 * 8).toFixed(1);
+      const silkPyR = ((1 - silkE) * -18 + wR1 * 8).toFixed(1);
+      const skewL = (wL1 * 2.8 + wL2 * 1.4).toFixed(2);
+      const skewR = (-wR1 * 2.8 + wR2 * 1.4).toFixed(2);
+      const rotSL = (wL2 * 1.4).toFixed(2);
+      const rotSR = (-wR2 * 1.4).toFixed(2);
+      const syL = (1.03 + wL1 * 0.045).toFixed(3);
+      const syR = (1.03 + wR1 * 0.045).toFixed(3);
+      els.silkL.style.opacity = silkOp;
+      els.silkR.style.opacity = silkOp;
+      els.silkL.style.transform = `translate3d(calc(${sxL}vw + ${silkPxL}px), ${silkPyL}px, 0) rotate(${rotSL}deg) skewX(${skewL}deg) scale(1.05, ${syL})`;
+      els.silkR.style.transform = `translate3d(calc(${sxR}vw + ${silkPxR}px), ${silkPyR}px, 0) rotate(${rotSR}deg) skewX(${skewR}deg) scale(1.05, ${syR})`;
+
+      // 3. Parting Marble Arches & Teal Botanicals (easeInOutSine)
+      const flankE = easeInOutSine(mapR(p, 0.04, 0.66));
+      const fStart = isMob ? 68 : 48;
+      els.flankL.style.opacity = clamp01(0.22 + flankE * 0.78).toFixed(3);
+      els.flankR.style.opacity = clamp01(0.22 + flankE * 0.78).toFixed(3);
+      els.flankL.style.transform = `translate3d(${(-(1 - flankE) * fStart).toFixed(2)}vw, ${(Math.sin(tSec * 0.55) * 4 * flankE).toFixed(1)}px, 0)`;
+      els.flankR.style.transform = `translate3d(${((1 - flankE) * fStart).toFixed(2)}vw, ${(Math.cos(tSec * 0.50) * 4 * flankE).toFixed(1)}px, 0)`;
+
+      // 4. Giant NUVYLUX Wordmark behind focal centerpiece
+      const wmE = easeOutCubic(mapR(p, 0.34, 0.68));
+      els.wordmark.style.opacity = wmE.toFixed(3);
+      els.wordmark.style.transform = `translate3d(${(pointer.x * -7 * wmE).toFixed(1)}px, ${((1 - wmE) * 52).toFixed(1)}px, 0) scale(${(0.93 + wmE * 0.07).toFixed(3)})`;
+
+      // 5. Refined Focal Bottle: tucked lower & soft bokeh at y=0, true crossfade blur(1->0) + sharp(0->1) on scroll!
+      const focalE = easeInOutSine(mapR(p, 0.03, 0.68));
+      const startPeek = isMob ? 64 : 76;
+      const clampedPy = Math.max(0, pointer.y * 5);
+      els.focal.style.transform = `translate3d(${(pointer.x * 5 * focalE).toFixed(1)}px, ${((1 - focalE) * startPeek).toFixed(2)}%, 0) translateY(${clampedPy.toFixed(1)}px)`;
+      const focusT = easeInOutSine(mapR(p, 0.16, 0.62));
+      const blurOp = (1 - focusT) * (0.76 + 0.24 * Math.sin(focusT * Math.PI));
+      const sharpOp = easeOutCubic(mapR(p, 0.18, 0.56));
+      els.focalSharp.style.opacity = sharpOp.toFixed(3);
+      els.focalSharp.style.visibility = sharpOp <= 0.005 ? 'hidden' : 'visible';
+      els.focalBlur.style.opacity = blurOp.toFixed(3);
+      els.focalBlur.style.visibility = blurOp <= 0.008 ? 'hidden' : 'visible';
+
+      // 6. Exact Underated Lekki Bridge Organic Merging Wave Physics (Nuvylux Teal waves!)
+      const oceanMerge = easeInOutSine(mapR(p, 0.06, 0.68));
+      const mergePhase = clamp01((p - 0.36) / 0.32);
+      const mergeCollision = Math.sin(mergePhase * Math.PI);
+      const waveLife = oceanMerge;
+      const waveSwayL = Math.sin(tSec * 0.85) * 9 * waveLife;
+      const waveSwayR = Math.cos(tSec * 0.80) * 9 * waveLife;
+      const waveBobL = Math.sin(tSec * 1.15) * 4.5 * waveLife;
+      const waveBobR = Math.cos(tSec * 1.05) * 4.5 * waveLife;
+      const waveStretchL = 1 + Math.sin(tSec * 1.1) * 0.025 * waveLife;
+      const waveStretchR = 1 + Math.cos(tSec * 1.0) * 0.025 * waveLife;
+
+      // Back swell behind focal bottle
+      const backX = -Math.sin(tSec * 0.65) * 11 * waveLife + pointer.x * (isMob ? 4 : 9);
+      const backYPct = 34 * (1 - oceanMerge);
+      const backY = Math.cos(tSec * 0.9) * 3.5 * waveLife;
+      const backScaleY = 0.90 + 0.10 * oceanMerge;
+      els.baseBack.style.transform = `translate3d(${backX.toFixed(1)}px, calc(${backYPct.toFixed(2)}% + ${backY.toFixed(1)}px), 0) scale(1.04, ${backScaleY.toFixed(3)})`;
+      els.baseBack.style.opacity = clamp01(oceanMerge * 1.35 * 0.92).toFixed(3);
+
+      // Left merging wave
+      const startXL = isMob ? -76 : -66;
+      const xVwL = startXL * (1 - oceanMerge);
+      const yPxL = 44 * (1 - oceanMerge) + waveBobL - mergeCollision * 7;
+      const rotL = -2.2 * (1 - oceanMerge) + Math.sin(tSec * 0.95) * 0.45 * oceanMerge;
+      const scXL = 1.10 - 0.06 * oceanMerge;
+      const scYL = (0.86 + 0.14 * oceanMerge + mergeCollision * 0.07) * waveStretchL;
+      const pxL = waveSwayL + pointer.x * (isMob ? 6 : 14);
+      els.baseL.style.transform = `translate3d(calc(${xVwL.toFixed(2)}vw + ${pxL.toFixed(1)}px), ${yPxL.toFixed(1)}px, 0) rotate(${rotL.toFixed(2)}deg) scale(${scXL.toFixed(3)}, ${scYL.toFixed(3)})`;
+      els.baseL.style.opacity = clamp01(oceanMerge * 1.85).toFixed(3);
+
+      // Right merging wave
+      const startXR = isMob ? 76 : 66;
+      const xVwR = startXR * (1 - oceanMerge);
+      const yPxR = 48 * (1 - oceanMerge) + waveBobR - mergeCollision * 8;
+      const rotR = 2.2 * (1 - oceanMerge) - Math.cos(tSec * 0.90) * 0.45 * oceanMerge;
+      const scXR = 1.10 - 0.06 * oceanMerge;
+      const scYR = (0.86 + 0.14 * oceanMerge + mergeCollision * 0.08) * waveStretchR;
+      const pxR = waveSwayR + pointer.x * (isMob ? 6 : 16);
+      els.baseR.style.transform = `translate3d(calc(${xVwR.toFixed(2)}vw + ${pxR.toFixed(1)}px), ${yPxR.toFixed(1)}px, 0) rotate(${rotR.toFixed(2)}deg) scale(${scXR.toFixed(3)}, ${scYR.toFixed(3)})`;
+      els.baseR.style.opacity = clamp01(oceanMerge * 1.85).toFixed(3);
+
+      // Soft opening mist yields cleanly to the incoming waves
+      const mistYield = easeOutCubic(mapR(p, 0.14, 0.54));
+      els.mist.style.opacity = ((isMob ? 0.50 : 0.62) * (1 - mistYield * 0.88)).toFixed(3);
+
+      // 7. Calm, Steady 3D Spinning Products (ZERO vertical bobbing/dancing!)
+      const prodFade = 1 - easeOutCubic(mapR(p, 0.36, 0.64));
+      els.orbitStage.style.opacity = prodFade.toFixed(3);
+      els.orbitStage.style.visibility = prodFade <= 0.005 ? 'hidden' : 'visible';
+      els.orbitStage.style.pointerEvents = prodFade > 0.15 ? 'auto' : 'none';
+
+      if (prodFade > 0.005) {
+        if (!isDragging && !isHovered) targetOrbit += dt * 0.22;
+        orbitAngle += (targetOrbit - orbitAngle) * Math.min(1, dt * 8.5);
+        const rx = isMob ? Math.min(window.innerWidth * 0.38, 155) : Math.min(window.innerWidth * 0.38, 500);
+        const ry = isMob ? 18 : 26;
+        const liftY = -(1 - prodFade) * 80;
+        const n = orbitNodes.length;
+        for (let i = 0; i < n; i++) {
+          const th = orbitAngle + (i / n) * Math.PI * 2;
+          const x = Math.sin(th) * rx;
+          const z = Math.cos(th);
+          const y = Math.cos(th) * ry + liftY; // Rock-steady horizontal 3D glide — zero bouncing!
+          const sc = 0.70 + (z + 1) * 0.22;
+          const op = 0.52 + (z + 1) * 0.24;
+          const node = orbitNodes[i];
+          node.style.zIndex = String(Math.round((z + 1) * 20));
+          node.style.opacity = op.toFixed(3);
+          node.style.transform = `translate3d(${(x - node.offsetWidth / 2).toFixed(1)}px, ${(y - node.offsetHeight / 2).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
